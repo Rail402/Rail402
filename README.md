@@ -2,15 +2,6 @@
 
 ![Rail402 Banner](https://pbs.twimg.com/profile_banners/2059552517714067456/1779871178/1500x500)
 
-```
-██████╗  █████╗ ██╗██╗     ██╗  ██╗ ██████╗ ██████╗
-██╔══██╗██╔══██╗██║██║     ██║  ██║██╔═████╗╚════██╗
-██████╔╝███████║██║██║     ███████║██║██╔██║ █████╔╝
-██╔══██╗██╔══██║██║██║     ╚════██║████╔╝██║██╔═══╝
-██║  ██║██║  ██║██║███████╗     ██║╚██████╔╝███████╗
-╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚══════╝     ╚═╝ ╚═════╝ ╚══════╝
-```
-
 **Machine-native transaction infrastructure for the agent economy.**
 
 Discover an API, pay for it in USDC, get the result — no keys, no accounts, no humans in the loop.
