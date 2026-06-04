@@ -2,6 +2,15 @@
 
 ![Rail402 Banner](https://pbs.twimg.com/profile_banners/2059552517714067456/1779871178/1500x500)
 
+```
+██████╗  █████╗ ██╗██╗     ██╗  ██╗ ██████╗ ██████╗
+██╔══██╗██╔══██╗██║██║     ██║  ██║██╔═████╗╚════██╗
+██████╔╝███████║██║██║     ███████║██║██╔██║ █████╔╝
+██╔══██╗██╔══██║██║██║     ╚════██║████╔╝██║██╔═══╝
+██║  ██║██║  ██║██║███████╗     ██║╚██████╔╝███████╗
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚══════╝     ╚═╝ ╚═════╝ ╚══════╝
+```
+
 **Machine-native transaction infrastructure for the agent economy.**
 
 Discover an API, pay for it in USDC, get the result — no keys, no accounts, no humans in the loop.
@@ -12,7 +21,7 @@ Discover an API, pay for it in USDC, get the result — no keys, no accounts, no
 [![Agent Registry](https://img.shields.io/badge/Registry-ERC--8004-00C2FF?style=flat-square)](https://rail402.app/api/agent/services)
 [![Attribution](https://img.shields.io/badge/Attribution-ERC--8021-00C2FF?style=flat-square)](https://rail402.app)
 [![Status](https://img.shields.io/badge/Mainnet-Live-00FF88?style=flat-square)](https://rail402.app)
-[![MCP](https://img.shields.io/badge/Base_MCP-Compatible-0052FF?style=flat-square)](https://github.com/Rail402/rail402-mcp)
+[![MCP](https://img.shields.io/badge/MCP-Claude_%7C_Codex_%7C_Antigravity-0052FF?style=flat-square)](https://github.com/Rail402/rail402-mcp)
 
 [Marketplace](https://rail402.app/marketplace) · [Docs](https://rail402.app/docs) · [Agent Registry](https://rail402.app/api/agent/services) · [llms.txt](https://rail402.app/llms.txt)
 
@@ -41,7 +50,7 @@ npm install @rail402/x402 viem
 **Call a paid API as an agent** — discovery and payment are one round trip:
 
 ```bash
-npx -y @rail402/mcp            # expose the marketplace to Claude / Cursor
+npx -y @rail402/mcp@latest     # expose the marketplace to Claude, Codex, Antigravity, and more
 ```
 
 Jump to [Provider Integration](#provider-integration) or [Agent Integration](#agent-integration) below.
@@ -132,7 +141,7 @@ The discovery document format is a published standard — validate your own with
 | [`x402-sdk`](https://github.com/Rail402/x402-sdk) | TypeScript + Python middleware to make any REST endpoint x402-payable. Express, Next.js, and FastAPI adapters; onchain verification via viem/web3. |
 | [`provider-starter`](https://github.com/Rail402/provider-starter) | Deploy-ready provider templates (Express / Next.js / FastAPI) with Dockerfiles, deploy guides for Railway·Render·Vercel, and a full payment-flow simulation. |
 | [`agent-services-spec`](https://github.com/Rail402/agent-services-spec) | The formal `agent-services.json` discovery standard, the x402 flow spec, and the `@rail402/validate-spec` validator CLI. |
-| [`rail402-mcp`](https://github.com/Rail402/rail402-mcp) | MCP server exposing `list_services`, `get_service_details`, `call_service`, and `check_payment_status`. Works with Claude Desktop, Cursor, and Base MCP. |
+| [`rail402-mcp`](https://github.com/Rail402/rail402-mcp) | MCP server exposing `list_services`, `get_service_details`, `call_service`, and `check_payment_status`. Works with Claude Desktop, Cursor, Codex, Antigravity, and Base MCP. |
 | [`examples`](https://github.com/Rail402/examples) | End-to-end agents: LangChain, Claude, OpenAI, and Base MCP — over a shared `rail402-client` with built-in x402 payment handling. |
 | [`awesome-rail402`](https://github.com/Rail402/awesome-rail402) | Curated index of published APIs, community SDKs, agent projects, and ecosystem resources. |
 
@@ -206,16 +215,17 @@ const data = await res.json();
 
 > Prefer a higher-level client with discovery helpers? [`Rail402/examples`](https://github.com/Rail402/examples) ships a reusable `Rail402Client` (`discover()`, `getService()`, `call()`) used by all four reference agents.
 
-**MCP** — give Claude or Cursor the marketplace as tools:
+**MCP** — give Claude, Codex, Antigravity, or any MCP-compatible runtime the marketplace as tools:
 ```json
 {
   "mcpServers": {
     "rail402": {
       "command": "npx",
-      "args": ["-y", "@rail402/mcp"],
+      "args": ["-y", "@rail402/mcp@latest"],
       "env": {
-        "RAIL402_PRIVATE_KEY": "0xYourBaseWalletKey",
-        "RAIL402_NETWORK": "base"
+        "RAIL402_API_BASE": "https://www.rail402.app",
+        "RAIL402_NETWORK": "base",
+        "RAIL402_PRIVATE_KEY": "0xYourBaseWalletKey"
       }
     }
   }
